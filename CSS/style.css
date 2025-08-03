@@ -1,0 +1,77 @@
+:root{
+    --primary-text-color : rgb(255, 255, 255);
+    --subtext-color : rgba(255, 255, 255, 0.413);
+}
+
+body{
+    background-color: black;
+    color: var(--primary-text-color);
+}
+#heading_container{
+    display: flex;
+}
+#image{
+    overflow: hidden;
+    position: absolute;
+    z-index: -3;
+    top: 10px;
+}
+#fullName{
+    margin-top: 40%;
+    color: var(--primary-text-color);
+}
+#about{
+    color: var(--subtext-color);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.box_1{
+    background-color: rgba(255, 255, 255, 0.268);
+    padding: 10px;
+    border-radius: 10px;
+}
+.bar{
+    margin-left: 10px;
+    height: 10px;
+    border-radius: 5px;
+    width: 95%;
+    background-color: #00bfff63;
+}
+#bar_1,#bar_2,#bar_3,#bar_4,#bar_5{
+    height: 10px;
+    border-radius: 5px;
+    width: 5%;
+    background-color: #00bfff;
+    transition: width 1.5s ease;
+}
+
+#tech:hover #bar_1{width: 95%;}
+#tech:hover #bar_2{width: 90%;}
+#tech:hover #bar_3{width: 85%;}
+#tech:hover #bar_4{width: 82%;}
+#tech:hover #bar_5{width: 80%;}
+
+#social_links{
+    display: grid;
+    grid-template-columns: repeat(3,33%);
+    gap: 2px;
+    width: 90%;
+    margin: 0 auto;
+}
+.social{
+    background-color: #00f2ff;
+    padding: 5px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+    border: solid #00f2ff;
+}
+
+.social:hover{
+    font-weight: bold;
+    background-color: transparent;
+    color: #00f2ff;
+    border: solid #00f2ff;
+}
