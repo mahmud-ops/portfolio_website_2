@@ -1,77 +1,172 @@
-:root{
-    --primary-text-color : rgb(255, 255, 255);
-    --subtext-color : rgba(255, 255, 255, 0.413);
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f8f8;
+  color: #222;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 10px;
+}
+.nav_container {
+  position: sticky;
+  top: 0px;
+}
+.toggler {
+  position: absolute;
+  z-index: 5;
+  right: 10px;
+  top: 5px;
+  background-color: #222;
+  border-radius: 10px;
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+  display: none;
 }
 
-body{
-    background-color: black;
-    color: var(--primary-text-color);
+.toggler:hover{
+    color: orange;
 }
-#heading_container{
+
+#navbar {
+  background-color: rgba(34, 34, 34, 0.717);
+  backdrop-filter: blur(10px);
+  padding: 10px;
+  display: flex;
+  justify-content: end;
+  z-index: 2;
+  border-radius: 10px;
+}
+
+#navbar a {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  margin: 10px;
+  border-radius: 5px;
+  padding: 5px 10px;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+#navbar a::before {
+  content: "";
+  position: absolute;
+  left: 50%; /* Center horizontally */
+  bottom: 0;
+  height: 5%; /* Thin underline look */
+  width: 100%;
+  background-color: white;
+  border-radius: 5px;
+  transform: translateX(-50%) scaleX(0); /* Start invisible */
+  transform-origin: center; /* Expand from center */
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+
+#navbar a:hover::before {
+  transform: translateX(-50%) scaleX(1); /* Expand fully */
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+  max-width: 900px;
+  width: 90%;
+}
+
+/* Name */
+.name {
+  font-size: 2.5rem;
+  font-weight: bold;
+  animation: fadeSlideUp 1.2s ease-out;
+}
+
+/* Description */
+.description {
+  grid-column: 1 / 3;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Tech Stack */
+.tech-stack {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Links */
+.links {
+  display: grid;
+  margin-top: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+  margin: 10px;
+}
+
+.links a {
+  text-decoration: none;
+}
+
+.links button {
+  border: solid #222;
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  background: #222;
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.links button:hover {
+  border: solid #222;
+  color: #222;
+  background: transparent;
+}
+
+/* Animation */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 550px) {
+  .container {
     display: flex;
-}
-#image{
-    overflow: hidden;
-    position: absolute;
-    z-index: -3;
-    top: 10px;
-}
-#fullName{
-    margin-top: 40%;
-    color: var(--primary-text-color);
-}
-#about{
-    color: var(--subtext-color);
-    font-family: 'Courier New', Courier, monospace;
-}
+    flex-direction: column;
+  }
 
-.box_1{
-    background-color: rgba(255, 255, 255, 0.268);
-    padding: 10px;
-    border-radius: 10px;
-}
-.bar{
-    margin-left: 10px;
-    height: 10px;
-    border-radius: 5px;
-    width: 95%;
-    background-color: #00bfff63;
-}
-#bar_1,#bar_2,#bar_3,#bar_4,#bar_5{
-    height: 10px;
-    border-radius: 5px;
-    width: 5%;
-    background-color: #00bfff;
-    transition: width 1.5s ease;
-}
-
-#tech:hover #bar_1{width: 95%;}
-#tech:hover #bar_2{width: 90%;}
-#tech:hover #bar_3{width: 85%;}
-#tech:hover #bar_4{width: 82%;}
-#tech:hover #bar_5{width: 80%;}
-
-#social_links{
-    display: grid;
-    grid-template-columns: repeat(3,33%);
-    gap: 2px;
-    width: 90%;
-    margin: 0 auto;
-}
-.social{
-    background-color: #00f2ff;
-    padding: 5px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    width: 100%;
+  #navbar {
+    flex-direction: column;
+    align-items: start;
+    height: 0.1em;
+    opacity: 0;
+    z-index: 2;
     transition: 0.3s;
-    border: solid #00f2ff;
-}
+  }
 
-.social:hover{
-    font-weight: bold;
-    background-color: transparent;
-    color: #00f2ff;
-    border: solid #00f2ff;
+  .toggler{
+    display: flex;
+  }
+  #navbar.show{
+    height: 15em;
+    opacity: 1;
+  }
 }
